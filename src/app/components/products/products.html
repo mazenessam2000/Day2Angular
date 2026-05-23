@@ -1,0 +1,41 @@
+<div class="products-layout">
+
+    <!-- Sidebar Filter -->
+    <aside class="sidebar">
+        <h5 class="mb-3"> Filter </h5>
+
+        <div class="mb-3">
+            <label for="categorySelect" class="form-label"> Category </label>
+
+            <select id="categorySelect" class="form-select" [(ngModel)]="selectedCategoryId">
+                <option value="0"> All </option>
+                <option *ngFor="let category of categories" [value]="category.id"> {{ category.name }} </option>
+            </select>
+        </div>
+    </aside>
+
+    <!-- Product Grid -->
+    <main class="product-grid">
+        @for (product of filteredProducts; track product.id) {
+        @if (product.quantity > 0) {
+        <div class="card shadow-sm">
+            <img [src]="product.image" class="card-img-top" [alt]="product.name">
+            <div class="card-body" [class.bg-warning]="product.quantity === 1">
+                <h5 class="card-title">
+                    {{ product.name }}
+                </h5>
+                <h6 class="text-success">
+                    ${{ product.price }}
+                </h6>
+                <h6>
+                    {{ product.quantity }} in stock
+                </h6>
+                <button class="btn btn-dark" (click)="BuyProduct(product)">
+                    Buy Product
+                </button>
+            </div>
+        </div>
+        }
+        }
+    </main>
+</div>
